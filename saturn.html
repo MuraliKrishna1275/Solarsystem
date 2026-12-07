@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturn · Living Cosmic Portrait</title>
+  <link rel="stylesheet" href="saturn.css" />
+</head>
+<body>
+  <canvas id="saturnCanvas" aria-label="Cinematic 3D Saturn with seamlessly blended living portrait"></canvas>
+
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <header id="hudTop" class="hud-top">
+    <div class="brand-badge">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1 class="brand-title">Saturn · Cosmic Portrait</h1>
+        <p id="statusLine" class="brand-sub">Slow axial rotation · Real-time blinking &amp; atmospheric blend</p>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="toggleHudBtn" class="glass-btn" type="button" title="Hide or show interface (H)">Hide UI</button>
+    </div>
+  </header>
+
+  <button id="restoreHudBtn" class="restore-hud-btn" type="button" hidden title="Show interface (H)">Show UI</button>
+
+  <footer id="hudBottom" class="hud-bottom">
+    <div class="control-group" role="group" aria-label="Camera views">
+      <button id="viewHeroBtn" class="pill-btn active" type="button" data-view="hero">Cinematic Saturn</button>
+      <button id="viewCloseupBtn" class="pill-btn" type="button" data-view="closeup">Portrait Close-Up</button>
+      <button id="viewWideBtn" class="pill-btn" type="button" data-view="wide">Deep Space</button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Portrait and lighting">
+      <label class="slider-wrap" for="blendRange">
+        <span>Portrait Blend</span>
+        <input id="blendRange" type="range" min="45" max="100" value="88" />
+      </label>
+      <button id="blinkBtn" class="glass-btn" type="button" title="Trigger a natural blink (B)">Blink</button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Resolution and video capture">
+      <button id="res4kBtn" class="pill-btn" type="button" title="Toggle internal render target up to 3840x2160">4K Buffer: Off</button>
+      <button id="recordBtn" class="record-btn" type="button">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="recordLabel">Record 10s Video</span>
+      </button>
+    </div>
+  </footer>
+
+  <div id="recBanner" class="rec-banner" hidden aria-live="polite">
+    <span class="rec-pulse" aria-hidden="true"></span>
+    <span id="recTimer">Recording 00:00 / 00:10</span>
+    <button id="stopRecBtn" class="stop-rec-btn" type="button">Stop &amp; Save</button>
+  </div>
+
+  <script src="saturn.js"></script>
+</body>
+</html>

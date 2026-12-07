@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Vision — Live Animated Artwork</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixed blurred & darkened backdrop filling wide screens -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <main class="viewport">
+    <!-- Centered 3:4 artwork stage (never stretched) -->
+    <div class="stage" id="stage" role="img" aria-label="Interactive animated cosmic deity artwork">
+      <!-- Opposite-direction parallax layer + synchronized breathing zoom -->
+      <div class="stage-parallax" id="stageParallax">
+        <div class="stage-breathe">
+          <!-- Unchanged, uncompressed original artwork base layer -->
+          <img
+            src="art.webp"
+            alt="Cosmic celestial deity holding spinning golden chakra and glowing lotus"
+            class="art-base"
+            decoding="async"
+          >
+
+          <!-- Layer 5: Soft pulsing blue halo behind crown -->
+          <div class="glow-layer glow-crown" aria-hidden="true"></div>
+
+          <!-- Layer 3: Glowing golden disk (chakra) + 3 spinning elliptical SVG rings -->
+          <div class="glow-layer glow-chakra" aria-hidden="true">
+            <div class="chakra-core"></div>
+            <svg class="chakra-rings" viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse class="chakra-ring chakra-ring--outer" cx="120" cy="35" rx="106" ry="13.5" pathLength="100" />
+              <ellipse class="chakra-ring chakra-ring--mid" cx="120" cy="35" rx="80" ry="10.2" pathLength="100" />
+              <ellipse class="chakra-ring chakra-ring--inner" cx="120" cy="35" rx="52" ry="6.8" pathLength="100" />
+            </svg>
+          </div>
+
+          <!-- Layer 4: Pulsing white-violet radial glow over lotus -->
+          <div class="glow-layer glow-lotus" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Layer 2 & 7: Additive canvas particles (stars, rising sparkles, shooting star & click bursts) -->
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- Soft dark stage vignette -->
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* ============================================================================
+   GLOW POSITION, SIZE & MOTION CONFIGURATION
+   All coordinates are percentages of the 3:4 artwork stage so every glow
+   scales proportionally and stays aligned across any screen size.
+   ============================================================================ */
+:root {
+  /* 3. Glowing Golden Chakra Disk (centered over the spinning disk above index finger) */
+  --chakra-x: 36.5%;
+  --chakra-y: 43.5%;
+  --chakra-w: 27%;
+  --chakra-h: 7.8%;
+
+  /* 4. Glowing White-Violet Lotus (centered over blossom held in left hand) */
+  --lotus-x: 74.5%;
+  --lotus-y: 66%;
+  --lotus-size: 30%;
+
+  /* 5. Soft Pulsing Blue Halo behind the Crown */
+  --crown-x: 56%;
+  --crown-y: 33%;
+  --crown-size: 46%;
+
+  /* 1. Breathing Zoom & Backdrop Styling */
+  --breathe-scale: 1.035;
+  --breathe-duration: 16s;
+  --backdrop-blur: 28px;
+  --backdrop-brightness: 0.34;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #030714;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Fixed blurred, darkened backdrop copy of art.webp */
+.backdrop {
+  position: fixed;
+  inset: -48px;
+  z-index: 0;
+  background: url("art.webp") center / cover no-repeat;
+  filter: blur(var(--backdrop-blur)) brightness(var(--backdrop-brightness)) saturate(1.18);
+  transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0) scale(1.12);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Fullscreen centering wrapper */
+.viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Portrait 3:4 Stage */
+.stage {
+  position: relative;
+  width: min(100vw, 75vh);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.88),
+    0 0 60px rgba(20, 68, 168, 0.25);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* Opposite-direction foreground parallax container (slight overscan avoids edge gaps) */
+.stage-parallax {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--fg-px, 0px), var(--fg-py, 0px), 0) scale(1.022);
+  will-change: transform;
+}
+
+/* Slow alternating breathing zoom shared by base art & aligned glow layers */
+.stage-breathe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 48%;
+  animation: stageBreathe var(--breathe-duration) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes stageBreathe {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(var(--breathe-scale));
+  }
+}
+
+/* Unchanged base artwork */
+.art-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Shared additive blend positioning */
+.glow-layer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* 5. Soft blue crown halo */
+.glow-crown {
+  left: var(--crown-x);
+  top: var(--crown-y);
+  width: var(--crown-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(128, 198, 255, 0.56) 0%,
+    rgba(64, 144, 255, 0.34) 36%,
+    rgba(28, 86, 224, 0.12) 66%,
+    rgba(10, 30, 110, 0) 100%
+  );
+  animation: crownPulse 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes crownPulse {
+  0% {
+    opacity: 0.52;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+/* 3. Glowing golden chakra disk + 3 flattened dashed spinning SVG ellipses */
+.glow-chakra {
+  left: var(--chakra-x);
+  top: var(--chakra-y);
+  width: var(--chakra-w);
+  height: var(--chakra-h);
+}
+
+.chakra-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 122%;
+  height: 220%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 245, 196, 0.90) 0%,
+    rgba(255, 204, 88, 0.62) 28%,
+    rgba(255, 148, 36, 0.24) 56%,
+    rgba(255, 120, 20, 0) 100%
+  );
+  animation: chakraPulse 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes chakraPulse {
+  0% {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+}
+
+.chakra-rings {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(255, 208, 92, 0.88));
+}
+
+.chakra-ring {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chakra-ring--outer {
+  stroke: rgba(255, 224, 130, 0.92);
+  stroke-width: 2.2;
+  stroke-dasharray: 8 4 4 4; /* Period = 20 (exact divisor of pathLength 100 for seamless spin) */
+  animation: chakraSpinCW 5.6s linear infinite;
+}
+
+.chakra-ring--mid {
+  stroke: rgba(255, 194, 72, 0.94);
+  stroke-width: 2.0;
+  stroke-dasharray: 12 4.5 4 4.5; /* Period = 25 (exact divisor of pathLength 100) */
+  animation: chakraSpinCCW 4.1s linear infinite;
+}
+
+.chakra-ring--inner {
+  stroke: rgba(255, 248, 206, 0.96);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4; /* Period = 10 (exact divisor of pathLength 100) */
+  animation: chakraSpinCW 2.9s linear infinite;
+}
+
+@keyframes chakraSpinCW {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes chakraSpinCCW {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* 4. Glowing white-violet lotus radial halo */
+.glow-lotus {
+  left: var(--lotus-x);
+  top: var(--lotus-y);
+  width: var(--lotus-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 255, 0.82) 0%,
+    rgba(232, 194, 255, 0.56) 28%,
+    rgba(164, 110, 255, 0.24) 58%,
+    rgba(108, 60, 220, 0) 100%
+  );
+  animation: lotusPulse 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes lotusPulse {
+  0% {
+    opacity: 0.56;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* 2 & 7. Canvas overlay */
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Soft dark vignette over the 3:4 stage edges */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(2, 6, 20, 0.36) 80%,
+    rgba(1, 3, 12, 0.76) 100%
+  );
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .stage-breathe,
+  .glow-crown,
+  .chakra-core,
+  .chakra-ring,
+  .glow-lotus {
+    animation: none !important;
+  }
+
+  .stage-breathe {
+    transform: scale(1);
+  }
+
+  .stage-parallax {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .backdrop {
+    transform: translate3d(0, 0, 0) scale(1.12);
+  }
+}
